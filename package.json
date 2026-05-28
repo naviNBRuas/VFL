@@ -1,0 +1,63 @@
+{
+  "name": "very-fun-listener",
+  "version": "1.0.0",
+  "description": "Very Fun Listener (VFL): a small, robust, and versatile listener toolkit for Node.js and TypeScript.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "vfl": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "examples"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:smoke": "vitest run tests/package-smoke.test.ts",
+    "clean": "rm -rf dist",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "keywords": [
+    "vfl",
+    "listener",
+    "events",
+    "typescript",
+    "utility",
+    "webhook",
+    "filesystem",
+    "websocket"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naviNBRuas/VFL.git"
+  },
+  "bugs": {
+    "url": "https://github.com/naviNBRuas/VFL/issues"
+  },
+  "homepage": "https://github.com/naviNBRuas/VFL#readme",
+  "engines": {
+    "node": ">=18.19"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
